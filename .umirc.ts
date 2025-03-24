@@ -24,6 +24,7 @@ export default defineConfig({
       // target: 'https://travel.shenzhiyong.com.cn',
       changeOrigin: true,
       pathRewrite: { '^/api': '/api' },
+      secure: false, //配置关闭证书签名验证
     }
   },
   layout: {

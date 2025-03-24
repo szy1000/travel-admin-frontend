@@ -1,5 +1,5 @@
-import { queryListReq } from './service';
-import { message } from 'antd';
+import {createItemReq, deleteItemReq, queryListReq} from './service';
+import {message} from 'antd';
 
 export default {
   namespace: 'BannerList',
@@ -13,16 +13,16 @@ export default {
   },
 
   effects: {
-    *pageInit({}, { put }) {
-      return yield put({ type: 'queryTable' });
+    * pageInit({}, {put}) {
+      return yield put({type: 'queryTable'});
     },
 
     //列表
-    *queryTable({ params }, { put }) {
+    * queryTable({params}, {put}) {
 
       const res = yield queryListReq(params);
 
-      const { count, rows } = res;
+      const {count, rows} = res;
       yield put({
         type: 'save',
         payload: {
@@ -48,11 +48,22 @@ export default {
       // }
     },
 
+    * createItem({params, callback}) {
+      const res = yield createItemReq(params)
+      console.log(res, callback)
+      callback && callback(res)
+    },
+
+    * deleteItem({params, callback}) {
+      const res = yield deleteItemReq(params)
+      console.log(res, callback)
+      callback && callback(res)
+    }
     // 详情
   },
 
   reducers: {
-    save(state, { payload }) {
+    save(state, {payload}) {
       return {
         ...state,
         ...payload,

@@ -202,47 +202,47 @@ const Login: React.FC = () => {
                   }
                 ]}
               />
-              <ProFormCaptcha
-                fieldProps={{
-                  size: 'large',
-                  prefix: <LockOutlined className={styles.prefixIcon} />,
-                  maxLength: 6,
-                  onChange: (e) => {
-                    if (e.target.value.length > 6) {
-                      message.error('验证码不能超过6位！')
-                    }
-                  }
-                }}
-                phoneName="username"
-                captchaProps={{
-                  size: 'large'
-                }}
-                placeholder="请输入验证码"
-                captchaTextRender={(timing, count) => {
-                  if (timing) {
-                    return `${count}获取验证码`
-                  }
-                  return '获取验证码'
-                }}
-                name="code"
-                rules={[
-                  {
-                    required: true,
-                    message: '请输入验证码！'
-                  }
-                ]}
-                onGetCaptcha={async (phone) => {
-                  if (!phone) {
-                    return
-                  }
-                  const result = await sendCodeReq({ phone })
-                  if (result?.code === 200) {
-                    message.success(result.data)
-                  } else {
-                    message.error(result?.data || '发送失败，请稍后再试！')
-                  }
-                }}
-              />
+              {/*<ProFormCaptcha*/}
+              {/*  fieldProps={{*/}
+              {/*    size: 'large',*/}
+              {/*    prefix: <LockOutlined className={styles.prefixIcon} />,*/}
+              {/*    maxLength: 6,*/}
+              {/*    onChange: (e) => {*/}
+              {/*      if (e.target.value.length > 6) {*/}
+              {/*        message.error('验证码不能超过6位！')*/}
+              {/*      }*/}
+              {/*    }*/}
+              {/*  }}*/}
+              {/*  phoneName="username"*/}
+              {/*  captchaProps={{*/}
+              {/*    size: 'large'*/}
+              {/*  }}*/}
+              {/*  placeholder="请输入验证码"*/}
+              {/*  captchaTextRender={(timing, count) => {*/}
+              {/*    if (timing) {*/}
+              {/*      return `${count}获取验证码`*/}
+              {/*    }*/}
+              {/*    return '获取验证码'*/}
+              {/*  }}*/}
+              {/*  name="code"*/}
+              {/*  rules={[*/}
+              {/*    {*/}
+              {/*      required: true,*/}
+              {/*      message: '请输入验证码！'*/}
+              {/*    }*/}
+              {/*  ]}*/}
+              {/*  onGetCaptcha={async (phone) => {*/}
+              {/*    if (!phone) {*/}
+              {/*      return*/}
+              {/*    }*/}
+              {/*    const result = await sendCodeReq({ phone })*/}
+              {/*    if (result?.code === 200) {*/}
+              {/*      message.success(result.data)*/}
+              {/*    } else {*/}
+              {/*      message.error(result?.data || '发送失败，请稍后再试！')*/}
+              {/*    }*/}
+              {/*  }}*/}
+              {/*/>*/}
             </>
           )}
           <div
