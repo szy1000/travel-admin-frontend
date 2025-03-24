@@ -51,58 +51,13 @@ const Login: React.FC = () => {
   const handleSubmit = async (values: API.LoginParams) => {
     try {
       console.log(values)
+      if(values.username === 'admin' && values.password === 'admin@123') {
+        localStorage.setItem(TOKEN, 'admin')
+        history.replace('/')
+      }
       //username code password
       // 登录
-      const res = type === 'account' ? await loginReq(values) : await loginByCodeReq(values)
-      debugger
-      if (res.code === 200) {
-        setItem(TOKEN, res.data.token)
-        message.success('登录成功!')
-        window.location.reload()
-        /** 此方法会跳转到 redirect 参数所在的位置 */
-        if (!history) return
 
-      } else {
-
-        if (res.code === 500) {
-          if (res.msg.indexOf('&') !== -1) {
-            const deadline = Date.now() + Number(res.msg.split('&')[1])
-            void message.open({
-              type: 'error',
-              className: 'accountLocking',
-              content: (
-                <>
-                  <text>{res.msg.split('&')[0]}&nbsp;</text>
-                  <Countdown
-                    valueStyle={{ color: 'red' }}
-                    // title={res.msg.split('&')[0]}
-                    value={deadline}
-                    onFinish={onFinish}
-                    format="mm:ss"
-                  />
-                </>
-              ),
-              duration: 0
-            })
-          } else {
-            message.open({
-              type: 'warning',
-              className: 'pwdErr',
-              content: res.msg,
-              duration: 3
-            })
-          }
-        }
-        // debugger
-        // todo 错误处理
-        setUserLoginState({
-          code: 0,
-          currentAuthority: '',
-          msg: '',
-          status: 'error',
-          type: 'account'
-        })
-      }
     } catch (error) {
       console.log(error)
       message.error('登录失败，请重试！')
@@ -126,16 +81,16 @@ const Login: React.FC = () => {
             await handleSubmit(values as API.LoginParams)
           }}
         >
-          <Tabs
-            centered
-            activeKey={type}
-            onChange={setType}
-            items={[
-              { label: '密码登录', key: 'account' },
-              { label: '手机登录', key: 'mobile' }
-            ]}
-          >
-          </Tabs>
+          {/*<Tabs*/}
+          {/*  centered*/}
+          {/*  activeKey={type}*/}
+          {/*  onChange={setType}*/}
+          {/*  items={[*/}
+          {/*    { label: '密码登录', key: 'account' },*/}
+          {/*    // { label: '手机登录', key: 'mobile' }*/}
+          {/*  ]}*/}
+          {/*>*/}
+          {/*</Tabs>*/}
 
           {/* {status === 'error' && loginType === 'account' && (
             <LoginMessage content="账户或密码错误" />
@@ -250,9 +205,9 @@ const Login: React.FC = () => {
               marginBottom: 24
             }}
           >
-            <ProFormCheckbox noStyle name="autoLogin">
-              自动登录
-            </ProFormCheckbox>
+            {/*<ProFormCheckbox noStyle name="autoLogin">*/}
+            {/*  自动登录*/}
+            {/*</ProFormCheckbox>*/}
           </div>
         </LoginForm>
       </div>

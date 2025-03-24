@@ -40,6 +40,7 @@ export default defineConfig({
       name: '登录',
       path: '/login',
       component: './Login',
+      hideInMenu: true,
       layout: false,
     },
     {
@@ -53,38 +54,17 @@ export default defineConfig({
       component: './Banner',
     },
     {
-      name: '权限演示',
-      path: '/access',
-      component: './Access',
+      name: '客户留言',
+      path: '/message',
+      component: './Message',
     },
+
     {
-      name: '房间',
-      path: '/house',
-      // component: './House/Add',
-      routes: [
-        {
-          name: '房间列表',
-          path: '/house/list',
-          component: './House/List',
-        },
-        {
-          name: '新增房间',
-          path: '/house/add',
-          component: './House/Add',
-        },
-        {
-          name: '更新房间',
-          hideInMenu: true,
-          path: '/house/update/:id',
-          component: './House/Add',
-        }
-      ]
+      name: '优势项目',
+      path: '/project',
+      component: './Project',
     },
-    {
-      name: ' CRUD 示例',
-      path: '/table',
-      component: './Table',
-    },
+
   ],
   npmClient: 'pnpm',
 });
