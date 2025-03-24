@@ -1,7 +1,17 @@
 import { defineConfig } from '@umijs/max';
 
 export default defineConfig({
-  antd: {},
+  antd: {
+    configProvider: {},
+    theme: {
+      token: {
+        // colorPrimary: '#ff6000',
+        // dark: true,
+        // compact: true,
+        // borderRadius: 15,
+      },
+    },
+  },
   access: {},
   initialState: {},
   model: {},
@@ -10,13 +20,14 @@ export default defineConfig({
   proxy: {
     '/api': {
       target: 'http://127.0.0.1:7001',
+      // target: 'https://defeng.shenzhiyong.com.cn',
       // target: 'https://travel.shenzhiyong.com.cn',
       changeOrigin: true,
       pathRewrite: { '^/api': '/api' },
     }
   },
   layout: {
-    title: '@umijs/max',
+    title: '111',
   },
 
   routes: [
@@ -34,6 +45,11 @@ export default defineConfig({
       name: '首页',
       path: '/home',
       component: './Home',
+    },
+    {
+      name: '轮播图设置',
+      path: '/banner',
+      component: './Banner',
     },
     {
       name: '权限演示',
