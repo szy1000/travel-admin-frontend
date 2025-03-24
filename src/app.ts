@@ -8,7 +8,7 @@ export async function getInitialState(): Promise<{ name: string }> {
 
 export const layout = () => {
   return {
-    logo: 'https://shenzhiyong.com.cn/logo.jpeg',
+    logo: '/logo-only.png',
 
     menu: {
       locale: false,
