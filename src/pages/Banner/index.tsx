@@ -1,5 +1,5 @@
 import {PageContainer, ProTable} from '@ant-design/pro-components';
-import {Button, Image, Modal, Form, Upload, Space, Input} from "antd"
+import {Button, Image, Modal, Form, Upload, Space, Input, message} from "antd"
 import {useEffect, useState, useRef} from "react";
 import {LoadingOutlined, PlusOutlined} from '@ant-design/icons'
 import {connect} from 'umi'
@@ -58,14 +58,14 @@ const BannerList = (props) => {
     },
   ]
 
-  const beforeUpload = (file: FileType) => {
+  const beforeUpload = (file) => {
     const isJpgOrPng = file.type === 'image/jpeg' || file.type === 'image/png';
     if (!isJpgOrPng) {
-      message.error('You can only upload JPG/PNG file!');
+      message.error('仅支持格式为JPG/PNG文件!');
     }
-    const isLt2M = file.size / 1024 / 1024 < 2;
+    const isLt2M = file.size / 1024 / 1024 < 5;
     if (!isLt2M) {
-      message.error('Image must smaller than 2MB!');
+      message.error('图片不能超过5MB!');
     }
     return isJpgOrPng && isLt2M;
   };
@@ -123,7 +123,6 @@ const BannerList = (props) => {
         onOk={submitForm}
       >
         <Form form={form} name='create'>
-          {imgUrl}
           <Form.Item label='图片'>
             <Upload
               name="avatar"

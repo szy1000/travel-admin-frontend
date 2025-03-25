@@ -17,6 +17,13 @@ export const deleteItemReq = (params: any) =>
   });
 
 
+export const updateItemReq = (params: any) =>
+  request('/api/v1/projects', {
+    method: 'put',
+    data: params,
+    needCode: true,
+  });
+
 export const createItemReq = (params: any) =>
   request('/api/v1/projects', {
     method: 'post',

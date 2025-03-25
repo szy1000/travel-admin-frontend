@@ -1,5 +1,5 @@
 import {PageContainer, ProTable} from '@ant-design/pro-components';
-import {Button, Image, Modal, Form, Upload, Space, Input} from "antd"
+import {Button, Image, Modal, Form, Upload, Space, Input, message} from "antd"
 import {useEffect, useState, useRef} from "react";
 import {LoadingOutlined, PlusOutlined} from '@ant-design/icons'
 import {connect} from 'umi'
@@ -20,8 +20,9 @@ const ProjectList = (props) => {
     if (res) {
       // imgUrl
       dispatch({
-        type: 'ProjectList/createItem',
+        type: res.id ? 'ProjectList/updateItem' :'ProjectList/createItem',
         params: {
+          ...res,
           image_url: imgUrl,
         },
         callback: () => {
@@ -48,25 +49,37 @@ const ProjectList = (props) => {
     })
   }
 
+  const updateItem = (v) => {
+    setVisible(true)
+    setImgUrl(v.image_url)
+    form.setFieldsValue({
+      id: v.id,
+      name: v.name,
+      description: v.description,
+      image_url: v.image_url
+    })
+  }
+
   const columns = [
     {title: '项目图片', dataIndex: 'image_url', width: 200, hideInMenu:true, render: (v) => <Image width='200px' src={v}/>},
     {title: '项目标题', dataIndex: 'name', width: 200},
     {title: '项目描述', dataIndex: 'description',},
     {
       title: '操作', dataIndex: 'id', hideInSearch: true, render: (_, record) => <Space>
+        <Button loading={deleteLoading} onClick={() => updateItem(record)} type='text'>编辑</Button>
         <Button loading={deleteLoading} onClick={() => deleteItem(record)} danger type='text'>删除</Button>
       </Space>
     },
   ]
 
-  const beforeUpload = (file: FileType) => {
+  const beforeUpload = (file) => {
     const isJpgOrPng = file.type === 'image/jpeg' || file.type === 'image/png';
     if (!isJpgOrPng) {
-      message.error('You can only upload JPG/PNG file!');
+      message.error('仅支持格式为JPG/PNG文件!');
     }
-    const isLt2M = file.size / 1024 / 1024 < 2;
+    const isLt2M = file.size / 1024 / 1024 < 5;
     if (!isLt2M) {
-      message.error('Image must smaller than 2MB!');
+      message.error('图片不能超过5MB!');
     }
     return isJpgOrPng && isLt2M;
   };
@@ -124,7 +137,9 @@ const ProjectList = (props) => {
         onOk={submitForm}
       >
         <Form form={form} name='create'>
-          {imgUrl}
+          <Form.Item hidden name='id'>
+            <Input></Input>
+          </Form.Item>
           <Form.Item label='项目图片'>
             <Upload
               name="avatar"
@@ -138,13 +153,13 @@ const ProjectList = (props) => {
               {imgUrl ? <Image src={imgUrl} alt="avatar" style={{width: '100%'}}/> : uploadButton}
             </Upload>
           </Form.Item>
-          <Form.Item label='项目名称' name='title'>
+          <Form.Item label='项目名称' name='name'>
             <Input/>
           </Form.Item>
 
           <Form.Item label='项目描述' name='description'>
             <Input/>
-          </Form.Item>g i t z
+          </Form.Item>
         </Form>
       </Modal>
     </PageContainer>

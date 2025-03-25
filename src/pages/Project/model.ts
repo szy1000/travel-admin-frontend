@@ -1,4 +1,4 @@
-import {createItemReq, deleteItemReq, queryListReq} from './service';
+import {createItemReq, deleteItemReq, updateItemReq, queryListReq} from './service';
 import {message} from 'antd';
 
 export default {
@@ -58,7 +58,13 @@ export default {
       const res = yield deleteItemReq(params)
       console.log(res, callback)
       callback && callback(res)
-    }
+    },
+
+    * updateItem({params, callback}) {
+      const res = yield updateItemReq(params)
+      console.log(res, callback)
+      callback && callback(res)
+    },
     // 详情
   },
 
