@@ -54,9 +54,9 @@ const Login: React.FC = () => {
       if(values.username === 'admin' && values.password === 'admin@123') {
         localStorage.setItem(TOKEN, 'admin')
         history.replace('/')
+      } else {
+        message.error('账号或密码错误，请重试！')
       }
-      //username code password
-      // 登录
 
     } catch (error) {
       console.log(error)
