@@ -55,7 +55,9 @@ const ProjectList = (props) => {
     form.setFieldsValue({
       id: v.id,
       name: v.name,
+      name_en: v.name_en,
       description: v.description,
+      description_en: v.description_en,
       image_url: v.image_url
     })
   }
@@ -133,10 +135,16 @@ const ProjectList = (props) => {
         onCancel={() => {
           setVisible(false)
         }}
-        title='新增轮播图'
+        width='50%'
+        title='新增项目'
         onOk={submitForm}
       >
-        <Form form={form} name='create'>
+        <Form
+          form={form}
+          name='create'
+          labelCol={{ span: 4 }}
+          wrapperCol={{ span: 14 }}
+        >
           <Form.Item hidden name='id'>
             <Input></Input>
           </Form.Item>
@@ -156,9 +164,14 @@ const ProjectList = (props) => {
           <Form.Item label='项目名称' name='name'>
             <Input/>
           </Form.Item>
-
+          <Form.Item label='英文项目名称' name='name_en'>
+            <Input.TextArea rows={4}/>
+          </Form.Item>
           <Form.Item label='项目描述' name='description'>
             <Input/>
+          </Form.Item>
+          <Form.Item label='英文项目描述' name='description_en'>
+            <Input.TextArea rows={4}/>
           </Form.Item>
         </Form>
       </Modal>
