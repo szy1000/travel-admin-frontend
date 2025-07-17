@@ -64,6 +64,11 @@ export default defineConfig({
       path: '/project',
       component: './Project',
     },
+    {
+      name: '船舶信息',
+      path: '/ship',
+      component: './Ship',
+    },
 
   ],
   npmClient: 'pnpm',

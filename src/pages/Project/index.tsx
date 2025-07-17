@@ -63,7 +63,7 @@ const ProjectList = (props) => {
   }
 
   const columns = [
-    {title: '项目图片', dataIndex: 'image_url', width: 200, hideInMenu:true, render: (v) => <Image width='200px' src={v}/>},
+    {title: '项目图片', dataIndex: 'image_url', width: 200, hideInSearch:true, render: (v) => <Image width='200px' src={v}/>},
     {title: '项目标题', dataIndex: 'name', width: 200},
     {title: '项目描述', dataIndex: 'description',},
     {
@@ -136,7 +136,7 @@ const ProjectList = (props) => {
           setVisible(false)
         }}
         width='50%'
-        title='新增项目'
+        title={form.getFieldValue('id') ? '编辑项目' : '新增项目'} // 根据表单ID动态设置标题
         onOk={submitForm}
       >
         <Form
