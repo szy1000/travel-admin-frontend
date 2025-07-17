@@ -4,6 +4,7 @@ import {useEffect, useState, useRef} from "react";
 import {PlusOutlined} from '@ant-design/icons'
 import dayjs from "dayjs";
 import {connect} from 'umi'
+import './styles.scss'
 
 const ShipList = (props) => {
   const {dispatch, deleteLoading} = props
@@ -166,6 +167,7 @@ const ShipList = (props) => {
       />
 
       <Modal
+        className='ship_modal'
         open={visible}
         onCancel={() => {
           setVisible(false)
@@ -231,12 +233,12 @@ const ShipList = (props) => {
             </Col>
             <Col span={12}>
               <Form.Item label='总长' name='length'>
-                <Input />
+                <Input min={0} addonAfter='米' />
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item label='型宽' name='breadth'>
-                <InputNumber min={0} />
+                <InputNumber min={0} addonAfter='米' />
               </Form.Item>
             </Col>
             <Col span={12}>
@@ -251,12 +253,12 @@ const ShipList = (props) => {
             </Col>
             <Col span={12}>
               <Form.Item label='净吨' name='nrt'>
-                <InputNumber min={0} />
+                <InputNumber min={0}  addonAfter='吨' />
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item label='总载重吨' name='deadweight'>
-                <InputNumber min={0} />
+                <InputNumber min={0} addonAfter='吨' />
               </Form.Item>
             </Col>
             <Col span={12}>
