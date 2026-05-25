@@ -57,7 +57,7 @@ const handleResponse = (res) => {
       message.info(codeMessage[401])
       removeAllItem()
       history.replace('/login')
-      return null
+      return false
     default:
       message.error(msg)
       return null

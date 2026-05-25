@@ -19,8 +19,8 @@ export default defineConfig({
   request: {},
   proxy: {
     '/api': {
-      // target: 'http://127.0.0.1:7001',
-      target: 'https://defeng.shenzhiyong.com.cn',
+      target: 'http://127.0.0.1:7001',
+      // target: 'https://defeng.shenzhiyong.com.cn',
       // target: 'https://travel.shenzhiyong.com.cn',
       changeOrigin: true,
       pathRewrite: { '^/api': '/api' },

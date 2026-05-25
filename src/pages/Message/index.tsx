@@ -3,6 +3,7 @@ import {Button, Image, Modal, Form, Upload, Space, Input} from "antd"
 import {useEffect, useState, useRef} from "react";
 import {LoadingOutlined, PlusOutlined} from '@ant-design/icons'
 import {connect} from 'umi'
+import dayjs from "dayjs";
 
 const MessageList = (props) => {
   const {dispatch, deleteLoading} = props
@@ -41,6 +42,7 @@ const MessageList = (props) => {
     {title: '客户姓名', dataIndex: 'name'},
     {title: '手机号', dataIndex: 'phone'},
     {title: '留言信息', dataIndex: 'message'},
+    {title: '留言时间', dataIndex: 'create_time', width: 200, render: (_) => dayjs(_).format('YYYY-MM-DD hh:mm:ss')},
   ]
 
   const beforeUpload = (file: FileType) => {

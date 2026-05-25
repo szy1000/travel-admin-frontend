@@ -1,21 +1,19 @@
 import { LockOutlined, MobileOutlined, UserOutlined } from '@ant-design/icons'
-import { Alert, message, Tabs, Statistic } from 'antd'
+import { Alert, message } from 'antd'
 import React, { useState } from 'react'
 import {
-  ProFormCheckbox,
-  ProFormCaptcha,
   ProFormText,
   LoginForm,
   PageContainer
 } from '@ant-design/pro-components'
 import { history } from 'umi'
-import { loginReq, loginByCodeReq, sendCodeReq } from "./api";
+import { loginReq, loginByCodeReq } from "./api";
 import { TOKEN, PROJECT_NAME, SLOGAN } from '@/constants'
 import { getItem, setItem } from '@/utils/localstorage'
 import styles from './style.less'
 import { mobileReg } from '@/utils/regExp'
 
-const { Countdown } = Statistic
+// const { Countdown } = Statistic
 message.config({
   maxCount: 1
 })
@@ -51,12 +49,19 @@ const Login: React.FC = () => {
   const handleSubmit = async (values: API.LoginParams) => {
     try {
       console.log(values)
-      if(values.username === 'admin' && values.password === 'admin@123') {
-        localStorage.setItem(TOKEN, 'admin')
+      const res = await loginReq(values)
+      if(res) {
+        setItem(TOKEN, res.token)
+        setItem('userInfo', JSON.stringify(res.user))
         history.replace('/')
-      } else {
-        message.error('账号或密码错误，请重试！')
+
       }
+      // if(values.user_name === 'admin' && values.password === 'admin@123') {
+      //   localStorage.setItem(TOKEN, 'admin')
+      //   history.replace('/')
+      // } else {
+      //   message.error('账号或密码错误，请重试！')
+      // }
 
     } catch (error) {
       console.log(error)
@@ -73,7 +78,7 @@ const Login: React.FC = () => {
           title={PROJECT_NAME}
           subTitle={SLOGAN}
           // initialValues={{
-          //   username: 'admin',
+          //   user_name: 'admin',
           //   password: 'admin123',
           //   autoLogin: true,
           // }}
@@ -99,7 +104,7 @@ const Login: React.FC = () => {
           {type === 'account' && (
             <>
               <ProFormText
-                name="username"
+                name="user_name"
                 fieldProps={{
                   size: 'large',
                   prefix: <UserOutlined className={styles.prefixIcon} />,
@@ -144,7 +149,7 @@ const Login: React.FC = () => {
                   size: 'large',
                   prefix: <MobileOutlined className={styles.prefixIcon} />
                 }}
-                name="username"
+                name="user_name"
                 placeholder="手机号"
                 rules={[
                   {
@@ -168,7 +173,7 @@ const Login: React.FC = () => {
               {/*      }*/}
               {/*    }*/}
               {/*  }}*/}
-              {/*  phoneName="username"*/}
+              {/*  phoneName="user_name"*/}
               {/*  captchaProps={{*/}
               {/*    size: 'large'*/}
               {/*  }}*/}
